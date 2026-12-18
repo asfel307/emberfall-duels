@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels, a suit combo card game</title>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<main id="table" aria-label="Emberfall Duels card table">
+  <div id="backdrop" aria-hidden="true"></div>
+  <header id="hud">
+    <div class="brand"><span class="brand-mark">▲</span> EMBERFALL DUELS</div>
+    <div class="hud-chip" id="hud-turn">Turn 1</div>
+    <div class="hud-chip score" id="hud-score">Score 0</div>
+    <div class="hud-chip" id="hud-deck">Deck 23 · Discard 0</div>
+    <button id="sound-toggle" type="button" title="Toggle sound (M)">Sound on</button>
+  </header>
+
+  <section id="enemy-zone" aria-label="Opponent">
+    <div id="enemy-portrait" aria-hidden="true"><div class="warden-helm"></div><div class="warden-eyes"></div></div>
+    <div id="enemy-panel">
+      <div class="fighter-name">WARDEN OF CINDERS <span class="fighter-tag">opponent</span></div>
+      <div class="life-bar enemy"><div id="enemy-life-fill"></div><span id="enemy-life-text">84 / 84</span></div>
+      <div id="enemy-status" class="status-row"></div>
+    </div>
+    <div id="intent" aria-live="polite"></div>
+    <div id="enemy-hand" aria-label="Opponent hand, face up"></div>
+  </section>
+
+  <section id="center-zone" aria-label="Played cards">
+    <div id="combo-banner" aria-live="polite"></div>
+    <div id="message" aria-live="polite"></div>
+    <div id="played-row"></div>
+  </section>
+
+  <section id="player-zone" aria-label="Your hand">
+    <div id="player-panel">
+      <div class="fighter-name">YOU, THE EMBER DUELIST</div>
+      <div class="life-bar player"><div id="player-life-fill"></div><span id="player-life-text">42 / 42</span></div>
+      <div id="player-status" class="status-row"></div>
+      <div id="energy-row" aria-label="Energy"></div>
+      <div id="combo-tracker" aria-label="Suit combo tracker"></div>
+      <button id="end-turn" type="button">END TURN <small>Space</small></button>
+      <p class="hint">Click a card or press 1 to 5. Two of a suit in one turn fire its combo.</p>
+    </div>
+    <div id="hand" aria-label="Your hand"></div>
+  </section>
+
+  <div id="floaters" aria-hidden="true"></div>
+  <div id="overlay" hidden></div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
